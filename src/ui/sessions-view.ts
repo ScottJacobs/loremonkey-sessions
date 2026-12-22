@@ -16,7 +16,7 @@ export class SessionsView extends ItemView {
 	override icon = SESSIONS_ICON;
 	private readonly index: NoteIndex;
 	/** Which sections the person opened or closed. The rest keep their default. */
-	private open = new Map<string, boolean>();
+	private openSections = new Map<string, boolean>();
 	private rows = new Map<string, HTMLElement>();
 	private shown = '';
 
@@ -41,13 +41,13 @@ export class SessionsView extends ItemView {
 	}
 
 	override getState(): Record<string, unknown> {
-		return { ...super.getState(), open: Object.fromEntries(this.open) };
+		return { ...super.getState(), open: Object.fromEntries(this.openSections) };
 	}
 
 	override async setState(state: unknown, result: ViewStateResult): Promise<void> {
 		const saved = (state as { open?: unknown } | null)?.open;
 		if (saved && typeof saved === 'object') {
-			this.open = new Map(Object.entries(saved)
+			this.openSections = new Map(Object.entries(saved)
 				.filter((entry): entry is [string, boolean] => typeof entry[1] === 'boolean'));
 			this.render(true);
 		}
@@ -136,10 +136,10 @@ export class SessionsView extends ItemView {
 			self.setAttribute('aria-expanded', String(open));
 			children.toggle(open);
 		};
-		apply(this.open.get(key) ?? openAtFirst);
+		apply(this.openSections.get(key) ?? openAtFirst);
 		onActivate(self, () => {
-			const open = !(this.open.get(key) ?? openAtFirst);
-			this.open.set(key, open);
+			const open = !(this.openSections.get(key) ?? openAtFirst);
+			this.openSections.set(key, open);
 			apply(open);
 			void this.app.workspace.requestSaveLayout();
 		});

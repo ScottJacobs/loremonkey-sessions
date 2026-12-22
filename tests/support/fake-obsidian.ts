@@ -161,6 +161,12 @@ export function startPlugin(options: FakeOptions = {}) {
 		}
 		getState() { return {}; }
 		async setState() {}
+		/**
+		 * Obsidian's own, undocumented methods. It calls `open` to put the panel on
+		 * screen, so a plugin field with one of these names leaves the panel blank.
+		 */
+		open(_parent?: unknown) {}
+		close() {}
 	}
 	class FuzzySuggestModal {
 		app: unknown;
@@ -222,6 +228,7 @@ export function startPlugin(options: FakeOptions = {}) {
 		async openPanel(state?: unknown) {
 			const view = plugin.views.get('loremonkey-sessions')!(leaf);
 			view.load();
+			view.open(window.document.body);
 			await view.onOpen();
 			if (state) await view.setState(state, {});
 			return view;
