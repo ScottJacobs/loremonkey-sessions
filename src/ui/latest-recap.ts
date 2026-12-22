@@ -39,8 +39,7 @@ export class LatestRecap extends MarkdownRenderChild {
 	}
 
 	private async update(): Promise<void> {
-		// A recap can show another note that holds this block. Stop there.
-		if (this.containerEl.parentElement?.closest(`.${LATEST_BLOCK}`)) return;
+		if (this.isNested()) return;
 
 		const latest = chooseLatest(this.index.list(), this.wanted, this.host);
 		if (latest.kind === 'message') {
@@ -56,7 +55,8 @@ export class LatestRecap extends MarkdownRenderChild {
 		if (!this.isNew(`recap ${file.path} ${file.stat.mtime} ${latest.campaign.name}`)) return;
 		const turn = this.turn;
 		const text = await this.app.vault.cachedRead(file);
-		if (turn !== this.turn) return;
+		// Asked again, because the block may have been put in place only now.
+		if (turn !== this.turn || this.isNested()) return;
 		await this.show(latest, file, text);
 	}
 
@@ -88,6 +88,11 @@ export class LatestRecap extends MarkdownRenderChild {
 		const owner = this.addChild(new Component());
 		this.content = owner;
 		await MarkdownRenderer.render(this.app, pointAt(this.app, recap, file, this.host), body, file.path, owner);
+	}
+
+	/** A recap can show another note that holds this block, which would then repeat without end. */
+	private isNested(): boolean {
+		return !!this.containerEl.parentElement?.closest(`.${LATEST_BLOCK}`);
 	}
 
 	private isNew(next: string): boolean {
