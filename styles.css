@@ -1,0 +1,53 @@
+/* Colors, sizes, and fonts all come from Obsidian, so the active theme decides them. */
+
+/* Long names wrap. Nothing in the panel is cut off. */
+.loremonkey-sessions .tree-item-self {
+	align-items: flex-start;
+}
+
+.loremonkey-sessions .tree-item-inner {
+	min-width: 0;
+	overflow: visible;
+	overflow-wrap: anywhere;
+	text-overflow: clip;
+	white-space: normal;
+}
+
+.loremonkey-sessions .tree-item-self:focus-visible,
+.loremonkey-latest-title:focus-visible {
+	box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+	outline: none;
+}
+
+.loremonkey-sessions-detail,
+.loremonkey-latest-details {
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+}
+
+.loremonkey-sessions-note {
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+	line-height: var(--line-height-normal);
+	padding: var(--size-4-1) var(--size-4-2);
+}
+
+.loremonkey-sessions-note-title {
+	color: var(--text-normal);
+	font-weight: var(--font-semibold);
+	margin-block-start: 0;
+}
+
+.loremonkey-latest {
+	border-inline-start: var(--blockquote-border-thickness) solid var(--blockquote-border-color);
+	padding-inline-start: var(--size-4-4);
+}
+
+.loremonkey-latest-title {
+	font-weight: var(--font-semibold);
+	overflow-wrap: anywhere;
+}
+
+.loremonkey-latest-message {
+	color: var(--text-muted);
+}

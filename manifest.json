@@ -1,0 +1,10 @@
+{
+	"id": "loremonkey-sessions",
+	"name": "LoreMonkey Sessions",
+	"version": "1.0.0",
+	"minAppVersion": "1.7.2",
+	"description": "Browse the tabletop RPG session recaps, people, and places that the LoreMonkey app writes into your vault, and add the latest recap to your prep notes.",
+	"author": "LoreMonkey",
+	"authorUrl": "https://loremonkey.com",
+	"isDesktopOnly": false
+}
