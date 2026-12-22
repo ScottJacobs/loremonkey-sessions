@@ -226,12 +226,14 @@ export function startPlugin(options: FakeOptions = {}) {
 			if (state) await view.setState(state, {});
 			return view;
 		},
-		async block(source: string, host: string, parent: any = window.document.body) {
-			const el = parent.createDiv();
+		/** `attachLater` puts the block in place only after the plugin was handed it. */
+		async block(source: string, host: string, parent: any = window.document.body, attachLater?: (el: any) => void) {
+			const el = parent ? parent.createDiv() : window.document.createElement('div');
 			const children: Component[] = [];
 			plugin.blocks.get('loremonkey-latest')!(source, el, {
 				sourcePath: host, addChild: (child: Component) => { children.push(child); child.load(); },
 			});
+			attachLater?.(el);
 			await settle();
 			return { el, child: children[0]! };
 		},

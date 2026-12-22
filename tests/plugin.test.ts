@@ -147,6 +147,11 @@ test('a block inside a block draws nothing, so a recap cannot repeat forever', a
 	const inner = await block('The Lantern Coast', 'Other.md', el);
 	assert.equal(inner.el.textContent, '');
 	assert.equal(rendered.length, 1);
+
+	// Obsidian may put the inner block in place only after asking for it.
+	const late = await block('The Lantern Coast', 'Other.md', null, (made: any) => el.appendChild(made));
+	assert.equal(late.el.textContent, '');
+	assert.equal(rendered.length, 1);
 });
 
 test('the command inserts a link and the first paragraph at the cursor', async () => {
